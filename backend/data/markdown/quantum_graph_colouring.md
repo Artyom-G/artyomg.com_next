@@ -13,7 +13,7 @@ We asked how much faster a **quantum computer** can do this. We give a simple qu
 - **Artyom Gabtraupov** (me), undergraduate, University of Waterloo. I led the project.
 - **Ike Yang**, undergraduate, University of Waterloo, who carried out most of the mathematical analysis.
 - **Hannah Wiens** and **Grace Pu**, undergraduates, University of Waterloo, who took part in the project meetings and discussions.
-- **Helia Yazdanyar** and **Sepehr Assadi**, University of Waterloo, who proposed the original question and supervised the project.
+- **Helia Yazdanyar**, University of Waterloo, who proposed the original question and supervised the project.
 
 # My Contribution
 
