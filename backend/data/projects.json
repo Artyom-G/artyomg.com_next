@@ -13,6 +13,19 @@
         "link": "https://arxiv.org/abs/2608.03804v1"
     },
     {
+        "title": "Quantum Graph Colouring",
+        "filters":["Featured", "Research"],
+        "tags": [
+            "Quantum Algorithms",
+            "Graph Theory",
+            "Query Complexity",
+            "University of Waterloo",
+            "Theoretical CS",
+            "Randomized Algorithms"
+        ],
+        "link": ""
+    },
+    {
         "title": "Self-Hosting Server",
         "filters":["Featured", "Infrastructure"],
         "tags": [
