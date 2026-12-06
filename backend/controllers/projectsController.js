@@ -58,8 +58,15 @@ export const getProjectMarkdown = (req, res) => {
     try {
         const { title } = req.params;
         const formatted = formatTitle(title);
-        
-        const filePath = path.join(__dirname, `../data/markdown/${formatted}.md`);
+
+        // Only serve write-ups for projects in projects.json, so a crafted
+        // title like "../../README" cannot reach other files on the server.
+        const project = projects.find((proj) => formatTitle(proj.title) === formatted);
+        if (!project) {
+            return res.status(404).json({ error: "Project markdown not found" });
+        }
+
+        const filePath = path.join(__dirname, `../data/markdown/${formatTitle(project.title)}.md`);
 
         if (!fs.existsSync(filePath)) {
             return res.status(404).json({ error: "Project markdown not found" });
