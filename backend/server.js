@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import path from "path";
 import projectRoutes from "./routes/projects.js";
+import rateLimit from "./middleware/rateLimit.js";
 import { fileURLToPath } from "url";
 
 dotenv.config();
@@ -14,7 +15,13 @@ const app = express();
 const PORT = process.env.PORT || 8000;
 const FRONTEND = process.env.FRONTEND;
 
+// Behind a hosting proxy, use the visitor's IP from X-Forwarded-For (one hop),
+// so the rate limiter counts visitors rather than the proxy.
+app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS ?? 1));
+
 // Middleware
+app.use(rateLimit);
+
 app.use(
     cors({
         origin: FRONTEND,
